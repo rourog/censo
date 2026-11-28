@@ -1,3 +1,4 @@
+import {getCanvasResolution} from './canvasBudget.js?v=3.75.0';
 /* Christmas celebration, decorative and independent of patient data. */
 export function createChristmasFireworks(config) {
  const canvas=document.createElement('canvas');
@@ -11,9 +12,9 @@ export function createChristmasFireworks(config) {
     (!force&&document.body.classList.contains('effect-none')))return false;
   const root=document.getElementById('mainAppContainer');
   if(!root||!root.getClientRects().length)return false;
-  const dpr=Math.min(devicePixelRatio||1,1.4);
-  canvas.width=Math.ceil(innerWidth*dpr);canvas.height=Math.ceil(innerHeight*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const resolution=getCanvasResolution(innerWidth,innerHeight,{dpr:globalThis.devicePixelRatio||1,maxDpr:1.4,maxPixels:1920*1080});
+  canvas.width=resolution.width;canvas.height=resolution.height;
+  ctx.setTransform(resolution.scaleX,0,0,resolution.scaleY,0,0);
   for(let k=0;k<3;k++)for(let i=0;i<130;i++){
     const a=i*Math.PI*2/130,v=2+Math.random()*2.6;
     particles.push({x:innerWidth*(.24+k*.26),y:innerHeight*(k===1?.18:.23),

@@ -26,7 +26,7 @@ export function createEffectsModule(app) {
   let pendingPlexusPatients = null;
 
   function initPlexus() {
-    if (document.body.classList.contains('november-theme')) return;
+    if (document.body.classList.contains('november-theme') || document.body.classList.contains('christmas-theme')) return;
     if (plexusController) return;
     const canvas = document.getElementById('plexusCanvas');
     if (!canvas) return;
@@ -40,6 +40,11 @@ export function createEffectsModule(app) {
       plexusController.syncPatients(initialPatients);
       pendingPlexusPatients = null;
     }
+  }
+
+  function suspendPlexus() {
+    plexusController?.destroy();
+    plexusController = null;
   }
 
   function syncPlexusPatients(listaPacientes = []) {
@@ -116,6 +121,7 @@ export function createEffectsModule(app) {
   return {
     launchSeasonalConfetti:launchCelebration,
     initPlexus,
+    suspendPlexus,
     syncPlexusPatients,
     checkEasterEggs
   };
